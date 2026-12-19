@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>現代俄羅斯方塊 (Modern Tetris)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="game-header">
+            <h1>TETRIS <span class="highlight">PRO</span></h1>
+        </header>
+
+        <div class="game-container">
+            <!-- Left Panel: Hold & Info -->
+            <div class="panel left-panel">
+                <div class="panel-box controls-info">
+                    <h3>操作說明</h3>
+                    <ul class="controls-list">
+                        <li><span class="key">←</span> <span class="key">→</span> 移動</li>
+                        <li><span class="key">↑</span> 旋轉</li>
+                        <li><span class="key">↓</span> 加速</li>
+                        <li><span class="key space">Space</span> 直接落下</li>
+                        <li><span class="key">P</span> 暫停</li>
+                    </ul>
+                </div>
+                <div class="panel-box time-box">
+                    <h3>時間</h3>
+                    <div id="time-display">00:00</div>
+                </div>
+                <div class="panel-box mentor-box">
+                    <h3>導師模式</h3>
+                    <div class="toggle-container">
+                        <label class="switch">
+                            <input type="checkbox" id="mentor-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <span id="mentor-status">關閉</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Game Board -->
+            <div class="board-container">
+                <canvas id="board" class="game-board"></canvas>
+                <div id="overlay" class="overlay">
+                    <div class="overlay-content">
+                        <h2 id="overlay-title">現代俄羅斯方塊</h2>
+                        <p id="overlay-message">準備好了嗎？</p>
+                        <button id="btn-start" class="btn primary-btn">開始遊戲</button>
+                        <button id="btn-restart" class="btn primary-btn hidden">重新開始</button>
+                        <button id="btn-resume" class="btn secondary-btn hidden">繼續遊戲</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Score, Next -->
+            <div class="panel right-panel">
+                <div class="panel-box score-box">
+                    <h3>分數</h3>
+                    <div id="score">0</div>
+                    <h4>等級</h4>
+                    <div id="level">0</div>
+                    <h4>消除行數</h4>
+                    <div id="lines">0</div>
+                </div>
+                <div class="panel-box next-box">
+                    <h3>下一個</h3>
+                    <canvas id="next" width="100" height="100"></canvas>
+                </div>
+                <button id="btn-pause-main" class="btn icon-btn">暫停 (P)</button>
+            </div>
+        </div>
+    </div>
+    <script src="constants.js"></script>
+    <script src="board.js"></script>
+    <script src="piece.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
